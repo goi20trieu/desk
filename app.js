@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let allSignalsPool = [];
 
     // --- CẤU HÌNH ---
-    const API_BASE_URL = 'http://127.0.0.1:5000';
+    const API_BASE_URL = 'https://goi20trieu.trycloudflare.com/';
     const REFRESH_INTERVAL = 15000;
     const ORACLE_IMAGES = ['image/kị sĩ.jpg', 'image/hải đăng.jpg', 'image/tàu biển.jpg', 'image/sư tử biển.jpg', 'image/hải âu.jpg', 'image/cá trích.jpg', 'image/cầu đôi.jpg', 'image/tháp cao.jpg'];
 
@@ -198,3 +198,4 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchAndDisplayData();
     setInterval(fetchAndDisplayData, REFRESH_INTERVAL);
 });
+
