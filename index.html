@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oracle's Desk</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto+Slab:wght@300;400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header"><h1>The Oracle's Desk</h1></header>
+        
+        <div class="main-layout">
+            <aside class="sidebar">
+                 <section class="sidebar-section">
+                    <h2 id="sidebar-toggle" class="collapsible-header">Cấu hình & Trạng thái</h2>
+                    <div id="sidebar-content" class="collapsible-content">
+                        <div class="capital-input-group">
+                            <label for="total-capital">Tổng vốn (USDT)</label>
+                            <input type="number" id="total-capital" value="1000" placeholder="Nhập tổng vốn...">
+                        </div>
+                        <div id="module-status-container">
+                            </div>
+                    </div>
+                </section>
+            </aside>
+            
+            <main id="signals-feed" class="signals-feed">
+                </main>
+        </div>
+    </div>
+    
+    <div id="undo-notification" class="undo-notification">
+        <span>Đã xóa tín hiệu.</span>
+        <button id="undo-button">Hoàn tác</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

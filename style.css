@@ -1,0 +1,71 @@
+:root {
+    --bg-linen: #f5f0e8; --ink-text: #4a443b; --border-gold: #c5a97d;
+    --card-bg: #fff; --accent-blue: #3b6ab2; --accent-green: #3b9a5a;
+    --accent-grey: #8a7f70; --accent-yellow: #d4a24c; --accent-red: #c0392b;
+    --shadow-soft: rgba(0, 0, 0, 0.1); --sidebar-bg: #f2e9d8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { background-color: var(--bg-linen); font-family: 'Roboto Slab', serif; color: var(--ink-text); margin: 0; font-size: 16px; overflow-x: hidden; }
+.container { width: 100%; max-width: 1600px; margin: 0 auto; padding: 1rem; }
+.header { text-align: center; padding: 1rem 0; margin-bottom: 2rem; }
+.header h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3rem); margin: 0; font-weight: 700; letter-spacing: 2px; }
+.main-layout { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.sidebar { background-color: var(--sidebar-bg); border: 1px solid var(--border-gold); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 15px var(--shadow-soft); align-self: start; }
+.sidebar-section h2 { font-family: 'Cinzel', serif; font-size: 1.25rem; margin: 0 0 1rem 0; border-bottom: 1px solid var(--border-gold); padding-bottom: 0.75rem; }
+.collapsible-header { cursor: pointer; user-select: none; position: relative; }
+.collapsible-header::after { content: '▼'; position: absolute; right: 5px; top: 50%; transform: translateY(-50%); transition: transform 0.3s ease; }
+.collapsible-header.collapsed::after { transform: translateY(-50%) rotate(-90deg); }
+.collapsible-content { max-height: 1000px; overflow: hidden; transition: max-height 0.5s ease-in-out, padding 0.5s ease, margin 0.5s ease; }
+.collapsible-content.collapsed { max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: 0; }
+.capital-input-group { margin-top: 1rem; }
+.capital-input-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 700; }
+.capital-input-group input { width: 100%; padding: 0.75rem; border-radius: 5px; border: 1px solid var(--border-gold); background: var(--bg-linen); font-family: 'Roboto Slab', serif; font-size: 1rem; color: var(--ink-text); }
+
+/* === SỬA LỖI BỐ CỤC MODULE === */
+#module-status-container { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.module-card { background: var(--bg-linen); border: 1px solid var(--border-gold); border-radius: 6px; padding: 0.75rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; }
+.module-name { font-weight: 700; font-size: 0.9rem; text-align: left; }
+.module-details { text-align: right; }
+.module-status-button { min-width: 80px; text-align: center; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border: none; margin-bottom: 4px; }
+.module-status-button.active { background-color: var(--accent-green); color: white; }
+.module-status-button.inactive { background-color: var(--accent-grey); color: white; }
+.module-last-seen-date, .module-last-seen-time { font-size: 0.75rem; color: var(--accent-grey); display: block; }
+/* ============================= */
+
+.signals-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+.oracle-card-container { position: relative; overflow: hidden; border-radius: 12px; }
+.card-actions { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; }
+.delete-button { background-color: var(--accent-red); color: white; border: none; width: 80px; height: 100%; font-size: 1.5rem; cursor: pointer; }
+.oracle-card { background-color: var(--card-bg); border: 1px solid var(--border-gold); box-shadow: 0 5px 25px var(--shadow-soft); display: flex; flex-direction: column; transition: transform 0.3s ease; position: relative; z-index: 2; width: 100%; touch-action: pan-y; }
+.oracle-card.swiped { transform: translateX(-80px); }
+.card-image-container { width: 100%; height: 250px; position: relative; background: #000; }
+.card-image-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+.card-symbol-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); text-align: center; }
+.card-symbol { font-family: 'Cinzel', serif; font-size: 1.75rem; color: #fff; margin: 0; text-shadow: 1px 1px 5px #000; }
+.card-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+.card-strategy { text-align: center; font-style: italic; color: var(--accent-grey); margin: -1rem 0 1.5rem 0; font-size: 0.9rem; }
+.card-main-data { display: flex; justify-content: space-around; gap: 1rem; text-align: center; margin-bottom: 1.5rem; }
+.data-point { display: flex; flex-direction: column; align-items: center; }
+.data-point .value { font-weight: 400; font-size: 1.4rem; line-height: 1.2; margin-bottom: 4px; }
+.data-point .label { font-size: 0.8rem; color: var(--accent-grey); text-transform: capitalize; }
+.value.long { color: var(--accent-blue); }
+
+/* === SỬA LỖI MÀU SẮC === */
+.sub-value.long { color: var(--accent-blue); }
+/* ======================== */
+
+.value.take-profit { color: var(--accent-yellow); }
+.card-footer { border-top: 1px dashed var(--border-gold); padding-top: 1rem; text-align: center; margin-top: auto; display: flex; justify-content: space-between; align-items: flex-start; }
+.footer-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.footer-item .value { font-family: 'Roboto Slab', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 2px; }
+.footer-item .sub-value { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 2px; }
+.footer-item .label { font-size: 0.8rem; color: var(--accent-grey); }
+.undo-notification { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: var(--ink-text); color: white; padding: 1rem; border-radius: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 1rem; transition: bottom 0.5s ease; z-index: 100; }
+.undo-notification.show { bottom: 20px; }
+.undo-notification button { background-color: var(--border-gold); color: var(--ink-text); border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; font-weight: 700; }
+@media (min-width: 1200px) {
+    .container { padding: 2rem; }
+    .main-layout { grid-template-columns: 350px 1fr; }
+    .sidebar { grid-column: 1 / 2; grid-row: 1 / 2; }
+    .signals-feed { grid-column: 2 / 3; grid-row: 1 / 2; }
+}
